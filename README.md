@@ -1,6 +1,6 @@
 # 🔮 Oracle 🐧 Linux ⚙️ Automation 👨🏻‍💼 Manager
 
-This repository is available to anybody. It contains automation playbooks for a proof of concept based on **Oracle Linux Automation Manager (OLAM)**.
+This repository contains automation playbooks for a proof of concept based on **Oracle Linux Automation Manager (OLAM)**.
 
 ## 📌 Repository Structure
 
@@ -231,9 +231,7 @@ sudo systemctl enable --now redis
 
 **Create the OLAM configuration file**
 
-Create `/etc/tower/conf.d/olam.py`. The `PASSWORD` below must be exactly the
-password chosen above for the `awx` database user, and `HOST` must stay
-`127.0.0.1`, because PostgreSQL listens on `localhost` only:
+Create `/etc/tower/conf.d/olam.py`. The `PASSWORD` below must be exactly the password chosen above for the `awx` database user, and `HOST` must stay `127.0.0.1`, because PostgreSQL listens on `localhost` only:
 
 ```python
 CLUSTER_HOST_ID = 'olam'
@@ -260,10 +258,7 @@ sudo loginctl enable-linger awx
 
 **Pull the execution environment image**
 
-Run this from a directory the `awx` user can enter, not from your home
-directory: `sudo -u awx` inherits the current directory, and a home
-directory with `700` permissions makes Podman fail with
-`cannot chdir to /home/<user>: Permission denied`.
+Run this from a directory the `awx` user can enter, not from your home directory: `sudo -u awx` inherits the current directory, and a home directory with `700` permissions makes Podman fail with `cannot chdir to /home/<user>: Permission denied`.
 
 ```bash
 cd /tmp
@@ -272,8 +267,7 @@ sudo -u awx podman pull container-registry.oracle.com/oracle_linux_automation_ma
 
 **Initialise the OLAM database and register the node**
 
-Stay in `/tmp` (or another directory the `awx` user can enter) for these
-commands too:
+Stay in `/tmp` (or another directory the `awx` user can enter) for these commands too:
 
 ```bash
 cd /tmp
@@ -371,10 +365,10 @@ A `200` response means the web UI is up: log in as `admin` at `https://olam/`.
    | `05-update-git` | `05_system-wide_package_update.yml` | **on** |
    | `06-escalation-git` | `06_privilege_escalation.yml` | off |
    
-8. **Templates** → **Add** → **Add workflow template**: create the workflow template `00-full-poc-git`, Organization **Default**. **Save**. In the Workflow Visualizer, add the six job templates as nodes in sequence, each linked to the next **On Success**:
+7. **Templates** → **Add** → **Add workflow template**: create the workflow template `00-full-poc-git`, Organization **Default**. **Save**. In the Workflow Visualizer, add the six job templates as nodes in sequence, each linked to the next **On Success**:
 
    `01-facts-git` → `02-sudo-git` → `03-packages-git` → `04-config-git` → `05-update-git` → `06-escalation-git`
 
    **Save** in the visualizer.
 
-9. Launch `00-full-poc-git`.
+8. Launch `00-full-poc-git`.
