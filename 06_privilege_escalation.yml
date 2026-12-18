@@ -1,0 +1,30 @@
+---
+- name: Become root with Privilege Escalation
+  hosts: all
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Show the user used by this play
+      ansible.builtin.debug:
+        msg: "Running as {{ ansible_facts['user_id'] }} on {{ inventory_hostname }}"
+
+- name: Do not use privilege escalation
+  hosts: all
+  gather_facts: true
+  become: false
+
+  tasks:
+    - name: Show the user used by this play
+      ansible.builtin.debug:
+        msg: "Running as {{ ansible_facts['user_id'] }} on {{ inventory_hostname }}"
+
+- name: Use privilege escalation based on defaults
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Show the user used by this play
+      ansible.builtin.debug:
+        msg: "Running as {{ ansible_facts['user_id'] }} on {{ inventory_hostname }}"
+...

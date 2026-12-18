@@ -1,0 +1,41 @@
+---
+- name: Set configuration files
+  hosts: all
+  gather_facts: true
+  become: false
+
+  vars:
+    target_user: "{{ ansible_facts['user_id'] }}"
+    user_home: "{{ ansible_facts['user_dir'] }}"
+    rc_d_path: "{{ user_home }}/.bashrc.d"
+
+  tasks:
+    - name: Ensure .bashrc.d directory exists
+      ansible.builtin.file:
+        path: "{{ rc_d_path }}"
+        state: directory
+        mode: '0755'
+
+    - name: Manage user custom aliases and fastfetch
+      ansible.builtin.blockinfile:
+        path: "{{ rc_d_path }}/user_aliases.sh"
+        block: "{{ lookup('ansible.builtin.file', 'block_bash_profile') }}"
+        state: present
+        create: true
+        owner: "{{ target_user }}"
+        group: "{{ target_user }}"
+        mode: '0644'
+
+    - name: Ensure .vimrc is present
+      ansible.builtin.copy:
+        src: vimrc
+        dest: "{{ user_home }}/.vimrc"
+        backup: true
+        owner: "{{ target_user }}"
+        group: "{{ target_user }}"
+        mode: '0644'
+
+    - name: Notification
+      ansible.builtin.debug:
+        msg: "Configuration files for {{ target_user }} have been synchronized."
+...

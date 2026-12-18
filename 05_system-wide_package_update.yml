@@ -1,0 +1,47 @@
+---
+- name: System-wide package update
+  hosts: all
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Notify update start
+      ansible.builtin.debug:
+        msg: "Initiating full system update for {{ ansible_facts['distribution'] }}..."
+
+    - name: Update all packages
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        # Receptor is bundled inside ol-automation-manager on the control
+        # node: the standalone receptor packages in the repository conflict
+        # with it. Exclude them; they update with OLAM itself.
+        exclude:
+          - receptor
+          - receptorctl
+      become: true
+
+    - name: Check if a reboot is required
+      ansible.builtin.command:
+        cmd: dnf needs-restarting -r
+      register: reboot_required
+      changed_when: false
+      failed_when: false
+      become: true
+
+    - name: Reboot if required, except OLAM itself
+      ansible.builtin.reboot:
+        msg: "Rebooting after system-wide package update"
+        reboot_timeout: 600
+      become: true
+      when:
+        - reboot_required.rc == 1
+        - inventory_hostname != 'olam'
+
+    - name: Warn if OLAM itself needs a manual reboot
+      ansible.builtin.debug:
+        msg: "OLAM has a pending kernel update: reboot it manually when ready."
+      when:
+        - reboot_required.rc == 1
+        - inventory_hostname == 'olam'
+...

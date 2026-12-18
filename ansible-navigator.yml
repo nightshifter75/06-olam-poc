@@ -1,0 +1,14 @@
+---
+ansible-navigator:
+  ansible:
+    inventory:
+      entries:
+        - ./inventory
+
+  execution-environment:
+    image: container-registry.oracle.com/oracle_linux_automation_manager/olam-ee:2.3-ol9
+    pull:
+      policy: missing
+
+  playbook-artifact:
+    enable: false

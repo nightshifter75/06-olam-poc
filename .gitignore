@@ -1,0 +1,16 @@
+# Ansible artifacts and retry files
+*.retry
+*.log
+.ansible/
+
+# Secrets: never commit these
+.vault_pass
+*.vault
+auth.json
+
+# Python compiled bytecode
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

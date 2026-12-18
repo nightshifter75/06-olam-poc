@@ -1,0 +1,12 @@
+source /usr/share/git-core/contrib/completion/git-prompt.sh
+export GIT_PS1_SHOWDIRTYSTATE=true
+export GIT_PS1_SHOWUNTRACKEDFILES=true
+export PS1='\[\e[1;31m\]\d \[\e[1;35m\]\t \[\e[1;33m\]\u\[\e[0;33m\]@\[\e[1;32m\]\h:\[\e[1;36m\]\W\[\e[1;34m\]$(declare -F __git_ps1 &>/dev/null && __git_ps1 "{%s}")\[\e[1;37m\]\$ \[\e[0m\]'
+alias vi='vim'
+case $- in
+  *i*)
+    clear
+    fastfetch
+    echo
+    ;;
+esac

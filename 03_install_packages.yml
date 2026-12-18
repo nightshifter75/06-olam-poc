@@ -1,0 +1,34 @@
+---
+- name: Install packages on Oracle Linux
+  hosts: all
+  become: false
+  gather_facts: true
+
+  vars:
+    packages:
+      - tree
+      - nmap
+      - telnet
+      - htop
+      - fastfetch
+      - vim
+      - git
+      - podman
+
+  tasks:
+    - name: Display installation intent
+      ansible.builtin.debug:
+        msg: "Targeting {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} for package installation."
+
+    - name: Install Oracle EPEL release package
+      ansible.builtin.dnf:
+        name: "oracle-epel-release-el{{ ansible_facts['distribution_major_version'] }}"
+        state: present
+      become: true
+
+    - name: Install standard packages
+      ansible.builtin.dnf:
+        name: "{{ packages }}"
+        state: latest
+      become: true
+...

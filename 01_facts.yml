@@ -1,0 +1,28 @@
+---
+- name: Node inventory summary
+  hosts: all
+  gather_facts: true
+  become: false
+
+  vars:
+    node_hostname:  "{{ ansible_facts['hostname'] }}"
+    node_ipv4:      "{{ ansible_facts.get('default_ipv4', {}).get('address', 'N/A') }}"
+    node_distro:    "{{ ansible_facts['distribution'] }}"
+    node_version:   "{{ ansible_facts['distribution_version'] }}"
+    node_os_family: "{{ ansible_facts['os_family'] }}"
+    node_kernel:    "{{ ansible_facts['kernel'] }}"
+    node_mem_mb:    "{{ ansible_facts['memtotal_mb'] }}"
+    node_vcpus:     "{{ ansible_facts['processor_vcpus'] }}"
+    node_arch:      "{{ ansible_facts['architecture'] }}"
+
+  tasks:
+
+    - name: Display system inventory summary
+      ansible.builtin.debug:
+        msg:
+          - "System Info: {{ node_distro }} {{ node_version }} ({{ node_arch }})"
+          - "OS Family: {{ node_os_family }} - Kernel: {{ node_kernel }}"
+          - "Host: {{ node_hostname }}"
+          - "Network: {{ node_ipv4 }}"
+          - "Hardware: {{ node_vcpus }} vCPUs, {{ node_mem_mb }} MB RAM"
+...
