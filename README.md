@@ -370,12 +370,6 @@ A `200` response means the web UI is up: log in as `admin` at `https://olam/`.
    | `04-config-git` | `04_set_configuration_files.yml` | off |
    | `05-update-git` | `05_system-wide_package_update.yml` | **on** |
    | `06-escalation-git` | `06_privilege_escalation.yml` | off |
-
-   Find in this repo the `create_templates.py` python script to achieve the above from the command line using regular user on `olam` node:
-   ```bash
-   export OLAM_ADMIN_PASSWORD='<the-admin-password>'
-   python3 create_templates.py
-   ```
    
 8. **Templates** → **Add** → **Add workflow template**: create the workflow template `00-full-poc-git`, Organization **Default**. **Save**. In the Workflow Visualizer, add the six job templates as nodes in sequence, each linked to the next **On Success**:
 
